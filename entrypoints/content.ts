@@ -8,8 +8,7 @@ export default defineContentScript({
     // else : .auction__fallback-name
     const itemName =
       document.querySelector(".auction__fallback-name")?.textContent ??
-      document.querySelector(".auction__item-name")?.querySelector("h1")
-        ?.textContent;
+      document.querySelector(".auction__item-name h1")?.textContent;
 
     // console.log(`itemName : ${itemName}`);
 
