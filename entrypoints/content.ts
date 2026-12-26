@@ -4,6 +4,8 @@ export default defineContentScript({
     "https://warframe.market/auction/*",
   ],
   main() {
+    // eng : .auction__item-name
+    // else : .auction__fallback-name
     const itemName =
       document.querySelector(".auction__fallback-name")?.textContent ??
       document.querySelector(".auction__item-name")?.querySelector("h1")
