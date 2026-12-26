@@ -40,7 +40,7 @@ export default defineContentScript({
       // 닫힘 상태일때만 없는 요소
       if (!original || !original.querySelector("input")) {
         customMessage?.remove();
-        console.log("removed customMessage");
+        // console.log("removed customMessage");
         return;
       }
 
