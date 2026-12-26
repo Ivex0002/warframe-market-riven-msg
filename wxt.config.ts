@@ -5,6 +5,6 @@ export default defineConfig({
   manifest: {
     name: "warframe-market-riven-msg",
     description: "Warframe Market Riven Message Helper",
-    version: "1.0.0",
+    version: "1.2.0",
   },
 });

@@ -59,7 +59,9 @@ export default defineContentScript({
 
       input.value = message;
 
-      ulElement.insertBefore(clone, original);
+      clone.querySelector("button")?.remove();
+
+      original.after(clone);
 
       input.focus();
       input.select();
