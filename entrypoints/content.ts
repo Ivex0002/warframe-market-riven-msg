@@ -1,9 +1,13 @@
 export default defineContentScript({
-  matches: ["https://warframe.market/ko/auction/*"],
+  matches: [
+    "https://warframe.market/*/auction/*",
+    "https://warframe.market/auction/*",
+  ],
   main() {
-    const itemName = document.querySelector(
-      ".auction__fallback-name",
-    )?.textContent;
+    const itemName =
+      document.querySelector(".auction__fallback-name")?.textContent ??
+      document.querySelector(".auction__item-name")?.querySelector("h1")
+        ?.textContent;
 
     // console.log(`itemName : ${itemName}`);
 
