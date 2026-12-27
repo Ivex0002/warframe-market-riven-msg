@@ -3,7 +3,7 @@ export function msg(name: string, item: string, price: string) {
 }
 
 export function getItemInfo(auctionOwner: Element) {
-  // eng : .auction__item-name
+  // eng, ja : .auction__item-name
   // else : .auction__fallback-name
   const itemName =
     document.querySelector(".auction__fallback-name")?.textContent ??
