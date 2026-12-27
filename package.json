@@ -1,6 +1,6 @@
 {
   "name": "warframe-market-riven-msg",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "private": true,
   "description": "Warframe Market Riven Message Helper",
   "type": "module",
@@ -12,7 +12,9 @@
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
     "compile": "tsc --noEmit",
-    "postinstall": "wxt prepare"
+    "postinstall": "wxt prepare",
+    "sync-version": "node scripts/sync-version.mjs",
+    "pub": "npm run sync-version && node scripts/publish.mjs"
   },
   "devDependencies": {
     "typescript": "^7.1.2",
