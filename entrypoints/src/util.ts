@@ -1,5 +1,15 @@
-export function msg(name: string, item: string, price: string) {
-  return `/w "${name}" Hi! I want to buy riven mod : "${item}" for ${price} platinum. (warframe.market)`;
+import type { AuctionType } from "../type/types";
+
+export function msg(
+  auctionType: AuctionType,
+  name: string,
+  item: string,
+  price: string,
+) {
+  const typeMsg =
+    auctionType === "riven" ? `${auctionType} mod` : `${auctionType} weapon`;
+
+  return `/w "${name}" Hi! I want to buy ${typeMsg} : "${item}" for ${price} platinum. (warframe.market)`;
 }
 
 export function getItemInfo(auctionOwner: Element) {
@@ -8,6 +18,19 @@ export function getItemInfo(auctionOwner: Element) {
   const itemName =
     document.querySelector(".auction__fallback-name")?.textContent ??
     document.querySelector(".auction__item-name h1")?.textContent;
+
+  if (!itemName) return;
+
+  const auctionItem = document.querySelector(".auction__item");
+  const auctionType: AuctionType = auctionItem?.querySelector(
+    ".auction__mod-attributes",
+  )
+    ? "riven"
+    : itemName.includes("Tenet")
+      ? "Tenet"
+      : itemName.includes("Kuva")
+        ? "Kuva"
+        : "";
 
   const price = document.querySelector(
     '.auction__info [class^="price--"] b',
@@ -24,15 +47,15 @@ export function getItemInfo(auctionOwner: Element) {
     ".auction__message-to-owner:not(.custom-message)",
   );
 
-  if (!itemName || !price || !ownerName || !ulElement || !original) return;
+  if (!price || !ownerName || !ulElement || !original || !auctionType) return;
 
   const result = {
-    auctionOwner,
     itemName,
     price,
     ownerName,
     ulElement,
     original,
+    auctionType,
   };
 
   // console.log(result)

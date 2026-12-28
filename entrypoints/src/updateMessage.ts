@@ -4,7 +4,8 @@ export function updateMessage(auctionOwner: Element) {
   const result = getItemInfo(auctionOwner);
   if (!result) return;
 
-  const { itemName, price, ownerName, ulElement, original } = result;
+  const { itemName, price, ownerName, ulElement, original, auctionType } =
+    result;
 
   const customMessage = ulElement.querySelector(".custom-message");
 
@@ -22,7 +23,7 @@ export function updateMessage(auctionOwner: Element) {
 
   if (!input) return;
 
-  const message = msg(ownerName, itemName, price);
+  const message = msg(auctionType, ownerName, itemName, price);
 
   if (input.value === message) return;
 

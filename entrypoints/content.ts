@@ -1,4 +1,5 @@
 import { updateMessage } from "./src/updateMessage";
+import type { AuctionType } from "./type/types";
 
 export default defineContentScript({
   matches: [
@@ -8,6 +9,7 @@ export default defineContentScript({
   main() {
     const observer = new MutationObserver(() => {
       const auctionOwner = document.querySelector(".auction__owner");
+
       if (!auctionOwner) return;
 
       observer.disconnect();
