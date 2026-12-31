@@ -1,11 +1,11 @@
-import { getItemInfo, msg } from "./util";
+import { msg } from "../util";
+import { getItemInfo_oneItem } from "./getItemInfo_oneItem";
 
 export function updateMessage(auctionOwner: Element) {
-  const result = getItemInfo(auctionOwner);
+  const result = getItemInfo_oneItem(auctionOwner);
   if (!result) return;
 
-  const { itemName, price, ownerName, ulElement, original, auctionType } =
-    result;
+  const { ulElement, original, msgProps } = result;
 
   const customMessage = ulElement.querySelector(".custom-message");
 
@@ -23,7 +23,7 @@ export function updateMessage(auctionOwner: Element) {
 
   if (!input) return;
 
-  const message = msg(auctionType, ownerName, itemName, price);
+  const message = msg(msgProps);
 
   if (input.value === message) return;
 

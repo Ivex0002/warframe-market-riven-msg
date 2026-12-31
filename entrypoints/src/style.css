@@ -1,0 +1,31 @@
+.custom-copy-button {
+  padding: 6px 12px;
+  margin: 0 5px;
+  margin-left: auto;
+
+  color: var(--color_link);
+  background-color: white;
+  border: 1px solid color-mix(in srgb, var(--color_link) 25%, transparent);
+  border-radius: 4px;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.custom-copy-button:hover {
+  color: var(--color_link--hover);
+  border: 1px solid color-mix(in srgb, var(--color_link) 25%, transparent);
+}
+
+.custom-copy-button:active {
+  opacity: 0.75;
+}
+
+.custom-copy-button:focus-visible {
+  outline: 2px solid var(--color_link--active);
+  outline-offset: 2px;
+}
