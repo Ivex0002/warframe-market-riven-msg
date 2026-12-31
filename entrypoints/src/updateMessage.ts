@@ -29,7 +29,21 @@ export function updateMessage(auctionOwner: Element) {
 
   input.value = message;
 
-  clone.querySelector("button")?.remove();
+  const button = clone.querySelector("button");
+
+  if (button) {
+    button.style.color = "#ffffff";
+    button.style.borderColor = "#19a187";
+    const span = button.querySelector("span");
+    if (!span) return;
+
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(message);
+      span.textContent = "Copied!";
+    });
+
+    span.textContent = "Copy";
+  }
 
   original.after(clone);
 
