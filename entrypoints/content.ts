@@ -4,32 +4,20 @@ import { isPath } from "./src/util";
 import "./src/style.css";
 
 export default defineContentScript({
-  matches: [
-    // auction one item
-    // eng
-    "https://warframe.market/auction/*",
-    // else
-    "https://warframe.market/*/auction/*",
+  matches: ["*://warframe.market/*"],
+  main(ctx) {
+    const handleRoute = (pathname: string) => {
+      if (isPath("auctions", pathname)) {
+        initAuctions();
+      } else if (isPath("auction", pathname)) {
+        initAuction();
+      }
+    };
 
-    // list of auctions
-    // eng
-    "https://warframe.market/auctions",
-    // else
-    "https://warframe.market/*/auctions",
+    ctx.addEventListener(window, "wxt:locationchange", ({ newUrl }) => {
+      handleRoute(newUrl.pathname);
+    });
 
-    // list of auctions + params
-    // eng
-    "https://warframe.market/auctions/*",
-    // else
-    "https://warframe.market/*/auctions/*",
-  ],
-  main() {
-    const pathname = location.pathname;
-
-    if (isPath("auctions", pathname)) {
-      initAuctions();
-    } else if (isPath("auction", pathname)) {
-      initAuction();
-    }
+    handleRoute(location.pathname);
   },
 });

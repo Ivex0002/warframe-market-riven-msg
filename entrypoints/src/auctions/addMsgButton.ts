@@ -3,6 +3,7 @@ import { getItemInfo_fromList } from "./getItemInfo_fromList";
 
 export function addMsgButton(container: Element) {
   const auctionEntries = container.querySelectorAll(".auction-entry");
+  console.log("auctionEntries:", auctionEntries.length);
 
   auctionEntries.forEach((auctionEntry) => {
     if (auctionEntry.querySelector(".custom-copy-button")) return;
