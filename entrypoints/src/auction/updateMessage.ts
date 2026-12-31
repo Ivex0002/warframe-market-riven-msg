@@ -31,9 +31,34 @@ export function updateMessage(auctionOwner: Element) {
 
   const button = clone.querySelector("button");
 
+  const formControl = input.parentElement;
+  if (!formControl) return;
+
+  input.addEventListener("focus", () => {
+    formControl.style.setProperty(
+      "border-color",
+      "var(--color_link--active)",
+      "important",
+    );
+  });
+
+  input.addEventListener("blur", () => {
+    formControl.style.setProperty("border", "1px solid #000", "important");
+    formControl.style.setProperty(
+      "background-color",
+      "rgba(0, 0, 0, .55)",
+      "important",
+    );
+    formControl.style.setProperty(
+      "box-shadow",
+      "inset 0 0 5px 0 rgb(var(--color_input_inner_shadow)/10%)",
+      "important",
+    );
+  });
+
   if (button) {
-    button.style.color = "#ffffff";
-    button.style.borderColor = "#19a187";
+    button.style.color = "var(--color_dark_text)";
+    button.style.borderColor = "var(--color_link--active)";
     const span = button.querySelector("span");
     if (!span) return;
 
