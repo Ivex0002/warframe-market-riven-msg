@@ -64,6 +64,8 @@ export function updateMessage(auctionOwner: Element) {
 
     button.addEventListener("click", async () => {
       try {
+        // 현재는 warframe.market 자체에서 input 내용 수정이 안됨
+        // 추후에 수정이 가능해질 경우를 대비
         await navigator.clipboard.writeText(input.value);
         span.textContent = "Copied!";
       } catch (e) {
