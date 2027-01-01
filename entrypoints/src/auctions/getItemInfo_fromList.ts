@@ -41,7 +41,7 @@ export function getItemInfo_fromList(auctionEntry: Element): MsgProps | null {
 
   if (!altAuctionType || !itemName || !userName || !price) return null;
 
-  const auctionType = auctionTypeMap[altAuctionType as AltAuctionType];
+  const auctionType = auctionTypeMap[altAuctionType as AltAuctionType] ?? "";
 
   return {
     auctionType,

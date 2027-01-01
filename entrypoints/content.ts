@@ -6,11 +6,16 @@ import "./src/style.css";
 export default defineContentScript({
   matches: ["*://warframe.market/*"],
   main(ctx) {
+    let cleanup: (() => void) | undefined;
+
     const handleRoute = (pathname: string) => {
+      cleanup?.();
+      cleanup = undefined;
+
       if (isPath("auctions", pathname)) {
-        initAuctions();
+        cleanup = initAuctions();
       } else if (isPath("auction", pathname)) {
-        initAuction();
+        cleanup = initAuction();
       }
     };
 

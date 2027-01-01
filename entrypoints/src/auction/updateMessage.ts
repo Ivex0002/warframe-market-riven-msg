@@ -63,8 +63,13 @@ export function updateMessage(auctionOwner: Element) {
     if (!span) return;
 
     button.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(message);
-      span.textContent = "Copied!";
+      try {
+        await navigator.clipboard.writeText(input.value);
+        span.textContent = "Copied!";
+      } catch (e) {
+        console.error("Clipboard copy failed:", e);
+        span.textContent = "Failed : check console message plz";
+      }
     });
 
     span.textContent = "Copy";

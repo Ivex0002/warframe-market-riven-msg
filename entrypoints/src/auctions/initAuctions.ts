@@ -21,4 +21,6 @@ export function initAuctions() {
     childList: true,
     subtree: true,
   });
+
+  return () => observer.disconnect();
 }

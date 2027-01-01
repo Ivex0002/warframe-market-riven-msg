@@ -3,7 +3,7 @@ import { getItemInfo_fromList } from "./getItemInfo_fromList";
 
 export function addMsgButton(container: Element) {
   const auctionEntries = container.querySelectorAll(".auction-entry");
-  console.log("auctionEntries:", auctionEntries.length);
+  // console.log("auctionEntries:", auctionEntries.length);
 
   auctionEntries.forEach((auctionEntry) => {
     if (auctionEntry.querySelector(".custom-copy-button")) return;
@@ -24,9 +24,13 @@ export function addMsgButton(container: Element) {
 
       const message = msg(result);
 
-      await navigator.clipboard.writeText(message);
-
-      button.textContent = "Copied Message!";
+      try {
+        await navigator.clipboard.writeText(message);
+        button.textContent = "Copied Message!";
+      } catch (e) {
+        console.error("Clipboard copy failed:", e);
+        button.textContent = "Failed : check console message plz";
+      }
     });
 
     auctionEntry.querySelector(".auction-entry__footer")?.append(button);
