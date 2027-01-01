@@ -25,3 +25,12 @@ Tenet / Kuva weapon support added
 Add copy button to single auction and auction list view pages
 
 update button styles to closely match the original
+
+### 1.4.1 update
+첫 진입시 제대로 마운트 되지 않는 문제를 해결했습니다
+
+기존 warframe.market/*/auction/* 만 대상으로 하던 것에서 모든 warframe.market 페이지를 대상으로 잡도록 수정했습니다
+
+Fixed an issue where the script failed to mount properly on initial load
+
+Updated the target scope from warframe.market/*/auction/* to all warframe.market pages
